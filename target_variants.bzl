@@ -29,6 +29,15 @@ la_variants = [
     "perf",
 ]
 
+# Memory-optimized ("tiny") SKUs. Each base chip listed here yields a
+# "<chip>_tiny" LA target.
+tiny_target_bases = [
+    # keep sorted
+    "shikra",
+]
+
+tiny_targets = ["{}_tiny".format(t) for t in tiny_target_bases]
+
 le_targets = [
     # keep sorted
     "alor-le",
@@ -80,7 +89,7 @@ def get_16k_tv():
     return [(t, v) for t in target_16k for v in la_variants]
 
 def get_all_la_variants():
-    return [(t, v) for t in targets for v in la_variants]
+    return [(t, v) for t in targets + tiny_targets for v in la_variants]
 
 def get_all_gvm_defconfig_variants():
     return [(t, v) for t in gvm_targets for v in gvm_variants]
