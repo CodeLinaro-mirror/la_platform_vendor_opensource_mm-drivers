@@ -1,5 +1,6 @@
 targets = [
     # keep sorted
+    "honu",
     "art",
     "bengal",
     "canoe",
@@ -7,6 +8,7 @@ targets = [
     "parrot",
     "seraph",
     "sun",
+    "waipio",
     "vienna",
     "malabar",
     "monaco",
@@ -17,6 +19,7 @@ targets = [
 
 target_16k = [
     "art16k",
+    "honu16k",
 ]
 
 la_variants = [
@@ -30,6 +33,7 @@ le_targets = [
     # keep sorted
     "alor-le",
     "bengal-le",
+    "pebble-le",
     "shikra-le",
     "sun-allyes",
 ]
@@ -51,6 +55,17 @@ vm_target_bases = [
     "sun",
     "canoe",
     "art",
+    "honu",
+]
+
+gvm_targets = [
+    "autogvm"
+]
+
+gvm_variants = [
+    "debug-defconfig",
+    "defconfig",
+    "perf-defconfig"
 ]
 
 vm_targets = ["{}-{}".format(t, vt) for t in vm_target_bases for vt in vm_types]
@@ -67,6 +82,9 @@ def get_16k_tv():
 def get_all_la_variants():
     return [(t, v) for t in targets for v in la_variants]
 
+def get_all_gvm_defconfig_variants():
+    return [(t, v) for t in gvm_targets for v in gvm_variants]
+
 def get_all_le_variants():
     return [(t, v) for t in le_targets for v in le_variants]
 
@@ -77,4 +95,4 @@ def get_all_non_la_variants():
     return get_all_le_variants() + get_all_vm_variants()
 
 def get_all_variants():
-    return get_all_la_variants() + get_all_le_variants() + get_all_vm_variants() + get_16k_tv()
+    return get_all_la_variants() + get_all_le_variants() + get_all_vm_variants() + get_16k_tv() + get_all_gvm_defconfig_variants()
